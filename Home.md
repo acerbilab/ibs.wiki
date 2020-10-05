@@ -13,7 +13,7 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### Is it okay to stop the IBS algorithm for one trial after a fixed number of samples (e.g., 20)?
 
-  No, this is not okay in the sense that by doing it one would be essentially reverting IBS to be a fixed-sampling method, with all the associated problems discussed in the paper. A more principled way is to put an early-stopping threshold on the log-likelihood, as described in the paper.
+  No, this is not okay in the sense that by doing it one would essentially be reverting IBS to be a fixed-sampling method, with all the associated problems discussed in the paper. A more principled way is to put an early-stopping threshold on the log-likelihood, as described in the paper.
 
 - #### Is it important to provide the standard deviation of the IBS estimator to the optimization/inference algorithm for every parameter combination evaluated?
 
