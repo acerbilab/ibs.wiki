@@ -37,6 +37,13 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   The algorithm you are using (e.g., BADS or VBMC) will often have some recommendation for how much noise in the log-likelihood it can handle, usually of order ~1. If you cannot decrease the log-likelihood observation noise to be ~1 or less, try to be as precise as possible within the available computational resources.
 
+- #### What are the assumptions that go into the trial-dependent repeats technique?
+
+  The main assumption for it to work *well* is roughly that the trial likelihoods are correlated across (reasonable) regions of parameter space, such that you can compute the resource allocation for a given "representative" set of parameters, and that allocation of resource is still beneficial across iterations of the optimization or inference algorithm.
+
+- #### For which cases are trial-dependent repeats more preferable than fixed repeats (e.g., 20 repeats for every trial)?
+
+  In theory whenever the [above assumption]() holds, which seems to hold often in practice. However, more empirical studies are needed.
 
 ## IBS+BADS questions
 
