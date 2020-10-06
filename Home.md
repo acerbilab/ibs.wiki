@@ -49,14 +49,6 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   While ABC-IBS as briefly described in the paper is a slightly better approach statistically, for most problems it would not make a big difference if one simply discretizes the response space. Using ABC-IBS (or discretizing the space) is roughly equivalent to adding localized uniform noise to the response of the model being fit, with radius equal to half the bin size (or equal to epsilon). So, as a rule of thumb, one wants this added noise to be (much) less than the magnitude of the noise present in the data.
 
-## IBS+BADS questions
+- #### I have several questions about using BADS to optimize the log-likelihood, can you help?
 
-[BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. A general FAQ for BADS can be found [at this link](https://github.com/lacerbi/bads/wiki). The following questions tackle issues that are common when combining IBS and BADS.
-
-- #### Is there a way to tune BADS to optimize towards a higher precision result or to have it optimize for longer?
-
-  There are some input arguments in BADS one can modify to make it search for longer.
-  If you want BADS to search for longer at each iteration, you can modify two key options in the OPTIONS struct that you pass to the algorithm:
-  - Set `OPTIONS.CompletePoll = true` (default is `false`). This will force BADS to finish the "poll" step (more info in the paper) instead of skipping it when it thinks that it is not worth continuing. This is public option of BADS.
-  - Change `OPTIONS.SearchNtry`. Be careful that this is a "secret" option of BADS, and I do not recommend to change it unless you have to. The default value is `max(D,floor(3+D/2))`, where `D` is the dimensionality of the target function. This quantity represents the minimum number of attempted searches (via local Bayesian optimization) per iteration. You can try and increase it to force BADS to search for longer in each iteration.
-
+  [BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. Many questions related to the usage of BADS can be found in the BADS [general FAQ](https://github.com/lacerbi/bads/wiki). In particular, the log-likelihood estimates obtained with IBS are noisy, so you might want to start the section of the FAQ dedicated to [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function) (but do not stop there — all sections of the FAQ are relevant).
