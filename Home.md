@@ -43,7 +43,11 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### For which cases are trial-dependent repeats more preferable than fixed repeats (e.g., 20 repeats for every trial)?
 
-  In theory whenever the [above assumption]() holds, which seems to hold often in practice. However, more empirical studies are needed.
+  In theory whenever the [above assumption](#what-are-the-assumptions-that-go-into-the-trial-dependent-repeats-technique) holds, which seems to hold often in practice. However, more empirical studies are needed.
+
+- #### I am interested in using IBS for problems with continuous responses. Should I try and implement ABC-IBS or is discretization enough? And how do I set the number of bins in the discretization (or, equivalently, the epsilon radius for ABC-IBS)?
+
+  While ABC-IBS as briefly described in the paper is a slightly better approach statistically, for most problems it would not make a big difference if one simply discretizes the response space. Using ABC-IBS (or discretizing the space) is roughly equivalent to adding localized uniform noise to the response of the model being fit, with radius equal to half the bin size (or equal to epsilon). So, as a rule of thumb, one wants this added noise to be (much) less than the magnitude of the noise present in the data.
 
 ## IBS+BADS questions
 
