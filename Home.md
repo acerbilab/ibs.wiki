@@ -21,6 +21,18 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
   - If you are *optimizing* the target log-likelihood (e.g., for maximum-likelihood or maximum-a-posteriori estimation) then it might help but it is not necessary because the IBS estimator variance, somewhat surprisingly, is nearly constant across the parameter space. However, the [BADS optimizer](https://github.com/lacerbi/bads) (which we recommend to use in combination with IBS; see also [below](https://github.com/lacerbi/ibs/wiki#ibsbads-questions)) does not currently support user-provided, input-dependent noise; so in that case it is not even an option.
   - If you are performing *Bayesian inference*, for example using the [VBMC toolbox](https://github.com/lacerbi/vbmc), then it is *necessary* to provide the standard deviation of the IBS estimate to the algorithm. Bayesian inference is very sensitive to noisy estimates of the log-likelihood (or log-posterior), so it is crucial to provide the inference algorithm with all available information about the magnitude of observation noise.
 
+- #### I am interested in using IBS for problems with continuous responses. Should I try and implement ABC-IBS or is discretization enough? And how do I set the number of bins in the discretization (or, equivalently, the epsilon radius for ABC-IBS)?
+
+  While ABC-IBS as briefly described in the paper is a slightly better approach statistically, for most problems it would not make a big difference if one simply discretizes the response space. Using ABC-IBS (or discretizing the space) is roughly equivalent to adding localized uniform noise to the response of the model being fit, with radius equal to half the bin size (or equal to epsilon). So, as a rule of thumb, one wants this added noise to be (much) less than the magnitude of the noise present in the data.
+
+- #### I have several questions about using BADS to optimize the log-likelihood, can you help?
+
+  [BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. Many questions related to the usage of BADS can be found in the BADS [general FAQ](https://github.com/lacerbi/bads/wiki). In particular, you might want to start the section of the FAQ dedicated to [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function) (but do not stop there — all sections of the FAQ are relevant).
+
+## Precision and IBS repeats
+
+IBS affords a simple way to change the precision of its estimates, by using multiple "repeats", each amounting to an independent run of the estimator. In this section, we answer questions related to the precision of the IBS estimate, related to the number of repeats.
+
 - #### For computational reasons, we can often not afford to evaluate the log likelihood of every parameter combination with high precision while optimizing the parameters. However, once we have found the (supposedly) best parameter combination, we could increase the precision (e.g., the number of IBS repeats). Is this advisable?
 
   Yes, absolutely. It should be considered standard practice, regardless of IBS. Whenever optimizing a noisy target function, after obtaining a candidate solution from an optimization method, one should evaluate the target function at the solution with higher precision.
@@ -44,11 +56,3 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### For which cases are trial-dependent repeats more preferable than fixed repeats (e.g., 20 repeats for every trial)?
 
   In theory whenever the [above assumption](#what-are-the-assumptions-that-go-into-the-trial-dependent-repeats-technique) holds, which seems to hold often in practice. However, more empirical studies are needed.
-
-- #### I am interested in using IBS for problems with continuous responses. Should I try and implement ABC-IBS or is discretization enough? And how do I set the number of bins in the discretization (or, equivalently, the epsilon radius for ABC-IBS)?
-
-  While ABC-IBS as briefly described in the paper is a slightly better approach statistically, for most problems it would not make a big difference if one simply discretizes the response space. Using ABC-IBS (or discretizing the space) is roughly equivalent to adding localized uniform noise to the response of the model being fit, with radius equal to half the bin size (or equal to epsilon). So, as a rule of thumb, one wants this added noise to be (much) less than the magnitude of the noise present in the data.
-
-- #### I have several questions about using BADS to optimize the log-likelihood, can you help?
-
-  [BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. Many questions related to the usage of BADS can be found in the BADS [general FAQ](https://github.com/lacerbi/bads/wiki). In particular, you might want to start the section of the FAQ dedicated to [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function) (but do not stop there — all sections of the FAQ are relevant).
