@@ -29,6 +29,15 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   Yes, this is a good idea and topic of ongoing research.
 
+- #### I am trying to get more precise results. As I increase the number of IBS repeats, the standard deviation of the estimated log-likelihood goes down slowly, but the computational time increases linearly. Is this trend normal? 
+
+  Well, think about it. The number of repeats is literally the number of times the IBS estimator is run, so the computational time has to be linear in the number of repeats. On the other hand, the number of repeats increases the number of independent log-likelihood estimates you are averaging over. As known, the standard error of the mean decreases with the *square root* of the number of independent estimates (in this case, number or repeats).
+
+- #### Any guideline on how to balance computation time and precision of the IBS estimates (i.e., number of repeats)?
+
+  The algorithm you are using (e.g., BADS or VBMC) will often have some recommendation for how much noise in the log-likelihood it can handle, usually of order ~1. If you cannot decrease the log-likelihood observation noise to be ~1 or less, try to be as precise as possible within the available computational resources.
+
+
 ## IBS+BADS questions
 
 [BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. A general FAQ for BADS can be found [at this link](https://github.com/lacerbi/bads/wiki). The following questions tackle issues that are common when combining IBS and BADS.
