@@ -29,6 +29,10 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
   [BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. Many questions related to the usage of BADS can be found in the BADS [general FAQ](https://github.com/lacerbi/bads/wiki). In particular, you might want to start the section of the FAQ dedicated to [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function) (but do not stop there — all sections of the FAQ are relevant).
 
+- #### What if I want to use IBS to perform Bayesian posterior or model inference?
+
+  If you are interested in Bayesian inference, i.e. in recovering the Bayesian posterior over model parameters or computing the marginal likelihood, we recommend to use [Variational Bayesian Monte Carlo (VBMC)](https://github.com/lacerbi/vbmc), a toolbox for approximate Bayesian inference that supports [potentially noisy estimates of the log-likelihood](https://github.com/lacerbi/vbmc#vbmc-with-noisy-likelihoods), such as those produced by IBS. In a large empirical benchmark, VBMC has been shown to work very well in combination with IBS (see [paper](https://arxiv.org/abs/2006.08655)).
+
 ## Precision and IBS repeats
 
 IBS affords a simple way to change the precision of its estimates, by using multiple "repeats", each amounting to an independent run of the estimator. In this section, we answer questions related to the precision of the IBS estimate, related to the number of repeats.
