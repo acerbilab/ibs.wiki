@@ -78,4 +78,4 @@ IBS affords a simple way to change the precision of its estimates, by using mult
 
   Yes, absolutely. 
   - The *responses* of your model have to be expressed as numerical arrays, but given that `ibslike` works only with discrete responses, it should always be possible to map the responses of your model to a finite set of numbers.
-  - Any other data used to compute such responses need not be a numerical array. If you need your simulator `fun` to accept inputs which are not numerical arrays, you should use the `varargin` input argument, as explained in the question [above]().
+  - Any other data used to compute such responses need not be a numerical array. If you need your simulator `fun` to accept inputs which are not numerical arrays, you should use the `varargin` input argument, as explained in the question [above](#the-responses-of-my-model-depend-both-on-the-current-trial-and-on-responses-or-stimuli-from-previous-trials-how-can-i-tell-this-to-ibslike).
