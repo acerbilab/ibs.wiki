@@ -70,7 +70,7 @@ IBS affords a simple way to change the precision of its estimates, by using mult
   - leave `designMat` empty — this will tell `ibslike` to call `fun` with a list of trial indices;
   - pass the full matrix of stimuli and responses, and any further data, as additional arguments (as `varargin`);
   - write your `fun` simulator to take as input a parameter vector `PARAMS`, an array of trial numbers `T`, and any other input argument represented by `varargin`;
-  - for each trial indexed by trial number `T`, compute the response using the appropriate information contained in `varargin` (e.g., the full matrix of stimuli and responses).
+  - inside `fun`, for each trial indexed by trial number `T`, generate a synthetic response using the appropriate information contained in `varargin` (e.g., the full matrix of stimuli and responses).
 
   For more information on variable-length input argument lists (`varargin`) in MATLAB, see the official documentation [here](https://www.mathworks.com/help/matlab/ref/varargin.html).
 
