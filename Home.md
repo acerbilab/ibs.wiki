@@ -63,7 +63,7 @@ IBS affords a simple way to change the precision of its estimates, by using mult
 
 ## MATLAB implementation: `ibslike`
 
-- #### The responses of my model depend both on the current trial and on responses or stimuli for previous trials. How can I tell this to `ibslike`?
+- #### The responses of my model depend both on the current trial and on responses or stimuli from previous trials. How can I tell this to `ibslike`?
 
   First, note that the inputs to `ibslike` are `ibslike(fun,params,respMat,designMat,options,varargin)`, where `varargin` denotes additional arguments that are passed to `fun`, the function handle to your simulator model. If your simulator depends on data that go beyond the current stimulus and current response in a trial, you should:
 
