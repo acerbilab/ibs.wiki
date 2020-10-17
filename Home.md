@@ -11,15 +11,6 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 ## General
 
-- #### The responses of my model depend both on the current trial and on responses or stimuli for previous trials. How can I tell this to `ibslike`?
-
-  First, note that the inputs to `ibslike` are `ibslike(fun,params,respMat,designMat,options,varargin)`, where `varargin` denotes additional arguments that are passed to `fun`. If your simulator depends on data that go beyond the current stimulus and current response in a trial, you should:
-
-  - leave `designMat` empty;
-  - pass the full matrix of stimuli and responses as additional argument (one of the `varargin`);
-  - write your `fun` simulator to take as input a parameter vector `PARAMS`, an array of trial numbers `T`, and any other input argument represented by `varargin`;
-  - for each trial indexed by trial number `T`, compute the response using the appropriate information contained in `varargin` (e.g., the full matrix of stimuli and responses).
-
 - #### Is it okay to stop the IBS algorithm for one trial after a fixed number of samples (e.g., 20)?
 
   No, this is not okay in the sense that by doing it one would essentially be reverting IBS to be a fixed-sampling method, with all the associated problems discussed in the paper. A more principled way is to put an early-stopping threshold on the log-likelihood, as described in the paper.
@@ -69,3 +60,20 @@ IBS affords a simple way to change the precision of its estimates, by using mult
 - #### For which cases are trial-dependent repeats more preferable than fixed repeats (e.g., 20 repeats for every trial)?
 
   In theory whenever the [above assumption](#what-are-the-assumptions-that-go-into-the-trial-dependent-repeats-technique) holds, which seems to hold often in practice. However, more empirical studies are needed.
+
+## Implementation
+
+- #### The responses of my model depend both on the current trial and on responses or stimuli for previous trials. How can I tell this to `ibslike`?
+
+  First, note that the inputs to `ibslike` are `ibslike(fun,params,respMat,designMat,options,varargin)`, where `varargin` denotes additional arguments that are passed to `fun`, the function handle to your simulator model. If your simulator depends on data that go beyond the current stimulus and current response in a trial, you should:
+
+  - leave `designMat` empty;
+  - pass the full matrix of stimuli and responses as additional argument (one of the `varargin`);
+  - write your `fun` simulator to take as input a parameter vector `PARAMS`, an array of trial numbers `T`, and any other input argument represented by `varargin`;
+  - for each trial indexed by trial number `T`, compute the response using the appropriate information contained in `varargin` (e.g., the full matrix of stimuli and responses).
+
+- #### My model uses data structures which are not easily converted to numerical arrays. Can I still use `ibslike`?
+
+  In principle, yes. 
+  - The *responses* of your model have to be expressed as numerical arrays, but given that `ibslike` works only with discrete responses, it should always be possible to map the responses of your model to a finite set of numbers.
+  - Any other data used to compute such responses need not be a numerical array. If you need your simulator `fun` to accept inputs which are not numerical arrays, you should use the `varargin` input argument, as explained in the question above.
