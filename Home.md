@@ -79,3 +79,9 @@ IBS affords a simple way to change the precision of its estimates, by using mult
   Yes, absolutely. 
   - The *responses* of your model have to be expressed as numerical arrays, but given that `ibslike` works only with discrete responses, it should always be possible to map the responses of your model to a finite set of numbers.
   - Any other data used to compute such responses need not be a numerical array. If you need your simulator `fun` to accept inputs which are not numerical arrays, you should use the `varargin` input argument, as explained in the question [above](#the-responses-of-my-model-depend-both-on-the-current-trial-and-on-responses-or-stimuli-from-previous-trials-how-can-i-tell-this-to-ibslike).
+
+## Troubleshooting
+
+- #### Be very careful that `ibslike` in MATLAB (and possibly other implementation) will call the simulator with different subsets of trials (i.e., different rows of the response and design matrices).
+
+  This means that your simulator function should work "row-wise" and not depend on the ordering of the rows nor on any information that depends on the other rows. For example, assuming that the matrix `S` contains for each trial the contrast of the stimulus presented in the trial, be very careful that `min(S)` inside the simulator function will *not* be the minimum contrast across all trials. Instead, it will be the minimum contrast for the trials that IBS is considering in that call, which will keep changing (likely *not* what your model intends). If you need to pass to your function global information, see the question [above]().
