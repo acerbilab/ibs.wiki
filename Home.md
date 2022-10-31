@@ -2,7 +2,7 @@
 
 This FAQ is curated by [Luigi Acerbi](http://luigiacerbi.com/), and in constant expansion.
 
-For a IBS tutorial and example, see [ibs_example.m](https://github.com/lacerbi/ibs/blob/master/matlab/ibs_example.m) (in MATLAB); other languages to be added.
+For a IBS tutorial and example, see [ibs_example.m](https://github.com/acerbilab/ibs/blob/master/matlab/ibs_example.m) (in MATLAB); other languages to be added.
 
 If you have questions not covered here, please feel free to ask me at luigi.acerbi@helsinki.fi (putting 'IBS' in the subject of the email).
 
@@ -18,8 +18,8 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 - #### Is it important to provide the standard deviation of the IBS estimator to the optimization/inference algorithm for every parameter combination evaluated?
 
   It depends:
-  - If you are *optimizing* the target log-likelihood (e.g., for maximum-likelihood or maximum-a-posteriori estimation) then it might help but it is not necessary because the IBS estimator variance, somewhat surprisingly, is nearly constant across the parameter space. However, the [BADS optimizer](https://github.com/lacerbi/bads) (which we recommend to use in combination with IBS; see also [below](https://github.com/lacerbi/ibs/wiki#ibsbads-questions)) does not currently support user-provided, input-dependent noise; so in that case it is not even an option.
-  - If you are performing *Bayesian inference*, for example using the [VBMC toolbox](https://github.com/lacerbi/vbmc), then it is *necessary* to provide the standard deviation of the IBS estimate to the algorithm. Bayesian inference is very sensitive to noisy estimates of the log-likelihood (or log-posterior), so it is crucial to provide the inference algorithm with all available information about the magnitude of observation noise.
+  - If you are *optimizing* the target log-likelihood (e.g., for maximum-likelihood or maximum-a-posteriori estimation) then it might help but it is not necessary because the IBS estimator variance, somewhat surprisingly, is nearly constant across the parameter space. However, the [BADS optimizer](https://github.com/acerbilab/bads) (which we recommend to use in combination with IBS; see also [below](https://github.com/acerbilab/ibs/wiki#ibsbads-questions)) does not currently support user-provided, input-dependent noise; so in that case it is not even an option.
+  - If you are performing *Bayesian inference*, for example using the [VBMC toolbox](https://github.com/acerbilab/vbmc), then it is *necessary* to provide the standard deviation of the IBS estimate to the algorithm. Bayesian inference is very sensitive to noisy estimates of the log-likelihood (or log-posterior), so it is crucial to provide the inference algorithm with all available information about the magnitude of observation noise.
 
 - #### I am interested in using IBS for problems with continuous responses. Should I try and implement ABC-IBS or is discretization enough? And how do I set the number of bins in the discretization (or, equivalently, the epsilon radius for ABC-IBS)?
 
@@ -27,11 +27,11 @@ If you have questions not covered here, please feel free to ask me at luigi.acer
 
 - #### I have several questions about using BADS to optimize the log-likelihood, can you help?
 
-  [BADS](https://github.com/lacerbi/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. Many questions related to the usage of BADS can be found in the BADS [general FAQ](https://github.com/lacerbi/bads/wiki). In particular, you might want to start the section of the FAQ dedicated to [noisy objective functions](https://github.com/lacerbi/bads/wiki#noisy-objective-function) (but do not stop there — all sections of the FAQ are relevant).
+  [BADS](https://github.com/acerbilab/bads) is a robust optimizer that works well with stochastic target functions, and in particular with the noisy estimates produced by IBS. Many questions related to the usage of BADS can be found in the BADS [general FAQ](https://github.com/acerbilab/bads/wiki). In particular, you might want to start the section of the FAQ dedicated to [noisy objective functions](https://github.com/acerbilab/bads/wiki#noisy-objective-function) (but do not stop there — all sections of the FAQ are relevant).
 
 - #### What if I want to use IBS to perform Bayesian posterior or model inference?
 
-  If you are interested in Bayesian inference, i.e. in recovering the Bayesian posterior over model parameters or computing the marginal likelihood, we recommend to use [Variational Bayesian Monte Carlo (VBMC)](https://github.com/lacerbi/vbmc), a toolbox for approximate Bayesian inference that supports [potentially noisy estimates of the log-likelihood](https://github.com/lacerbi/vbmc#vbmc-with-noisy-likelihoods), such as those produced by IBS. In a large empirical benchmark, VBMC has been shown to work very well in combination with IBS (see [paper](https://arxiv.org/abs/2006.08655)).
+  If you are interested in Bayesian inference, i.e. in recovering the Bayesian posterior over model parameters or computing the marginal likelihood, we recommend to use [Variational Bayesian Monte Carlo (VBMC)](https://github.com/acerbilab/vbmc), a toolbox for approximate Bayesian inference that supports [potentially noisy estimates of the log-likelihood](https://github.com/acerbilab/vbmc#vbmc-with-noisy-likelihoods), such as those produced by IBS. In a large empirical benchmark, VBMC has been shown to work very well in combination with IBS (see [paper](https://arxiv.org/abs/2006.08655)).
 
 ## Precision and IBS repeats
 
